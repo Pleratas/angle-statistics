@@ -17,7 +17,7 @@
 
 The aim of this work was to analyse assigned peptide nucleic acid (PNA) backbone dihedral angles using the previously developed Ada program \texttt{pdbx\_pna\_torsion\_ae}. PNA is a synthetic nucleic acid analogue in which the usual sugar-phosphate backbone is replaced by a pseudopeptide backbone. Because of this different backbone structure, torsion angles are important for describing PNA conformation.
 
-In this assignment, the investigated angles were $\alpha$ and $\epsilon$. The program reads a PDB coordinate file, identifies the required atoms, calculates the assigned dihedral angles, and produces angle values in degrees.
+In this assignment, the investigated angles were $\alpha$ and $\epsilon$. The program reads PDB coordinate files, identifies the required atoms, calculates the assigned dihedral angles, and produces angle values in degrees.
 
 \section{Angle definitions and method}
 
@@ -37,10 +37,13 @@ Here $i$ denotes the current PNA residue and $i+1$ denotes the next residue. The
 
 \section{Computational workflow}
 
-The analysis was performed with a Make-based workflow stored in \texttt{computation/workflow.mk}. The final input file was:
+The analysis was performed with a Make-based workflow stored in \texttt{computation/workflow.mk}. The final analysis used four PNA-containing PDB coordinate files:
 
 \begin{verbatim}
 tests/data/PNA/pdbs/1HZS.pdb
+tests/data/PNA/pdbs/1PDT.pdb
+tests/data/PNA/pdbs/1PNN.pdb
+tests/data/PNA/pdbs/3OK2.pdb
 \end{verbatim}
 
 The workflow can be rerun from the project root with:
@@ -51,7 +54,7 @@ make tests
 make -f computation/workflow.mk all
 \end{verbatim}
 
-The workflow runs the Ada program, stores the raw output, extracts a tab-separated table of $\alpha$ and $\epsilon$ values, writes a numerical summary, and generates the figures. The main output files are:
+The workflow runs the Ada program separately for each input structure, stores raw outputs and warnings in \texttt{results/raw/}, extracts one combined tab-separated table of $\alpha$ and $\epsilon$ values, writes a numerical summary, and generates the figures. The main output files are:
 
 \begin{verbatim}
 results/pna_alpha_epsilon.tsv
@@ -64,31 +67,33 @@ The external dependencies are GNAT Ada compiler, GNU Make, awk, Python 3, and Ma
 
 \section{Results and discussion}
 
-The workflow produced 24 complete rows of angle data from the input structure. All 24 rows contained both an $\alpha$ and an $\epsilon$ value. The $\alpha$ values ranged from $-55.778^\circ$ to $61.214^\circ$, with a mean of $3.565^\circ$. The $\epsilon$ values ranged from $-149.589^\circ$ to $158.909^\circ$, with a mean of $15.752^\circ$.
+The workflow produced 68 rows of angle data from the four input structures. There were 68 calculated $\alpha$ values and 66 calculated $\epsilon$ values. Therefore, 66 rows contained both angles. Missing $\epsilon$ values occurred where the required neighbouring-residue atoms were not available.
+
+The $\alpha$ values ranged from $-69.417^\circ$ to $61.214^\circ$, with a mean of $27.832^\circ$. The $\epsilon$ values ranged from $-166.123^\circ$ to $158.909^\circ$, with a mean of $1.379^\circ$.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{../results/dihedral_distributions.pdf}
-\caption{Distributions of calculated PNA $\alpha$ and $\epsilon$ dihedral angles.}
+\caption{Distributions of calculated PNA $\alpha$ and $\epsilon$ dihedral angles from the four analysed structures.}
 \end{figure}
 
-The $\alpha$ distribution contains both positive and negative values. Several residues have positive $\alpha$ values around $40^\circ$--$60^\circ$, while another group has negative values around $-40^\circ$--$-55^\circ$. This suggests that the analysed PNA structure contains more than one local backbone conformation for this torsion.
+The $\alpha$ distribution is not uniform. Many observations are concentrated at positive values, especially around the positive-angle region, but there are also negative $\alpha$ values. This suggests that the analysed PNA backbone fragments occupy several preferred conformational regions rather than a continuous random distribution.
 
-The $\epsilon$ distribution is broader. Some values are close to zero, while others are near $\pm150^\circ$. This indicates that the $\epsilon$ torsion is more variable in the analysed structure than $\alpha$.
+The $\epsilon$ distribution is broader and extends close to both sides of the dihedral-angle range. Several values are close to zero, while others are near approximately $\pm150^\circ$--$170^\circ$. This indicates that $\epsilon$ is more variable in the analysed dataset than $\alpha$.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{../results/alpha_epsilon_scatter.pdf}
-\caption{Scatter plot of complete PNA $\alpha$/$\epsilon$ angle pairs.}
+\caption{Scatter plot of complete PNA $\alpha$/$\epsilon$ angle pairs. Each point represents one residue with both calculated angles.}
 \end{figure}
 
-The scatter plot shows that the angle pairs do not form one compact cluster. Instead, residues are spread across several regions, especially along the $\epsilon$ axis. This supports the interpretation that $\epsilon$ has a wider conformational range in the analysed structure.
+The scatter plot also shows that the complete angle pairs do not form one compact cluster. Instead, the points are distributed across several regions, especially along the $\epsilon$ axis. This supports the interpretation from the histograms: $\alpha$ has visible preferred regions, while $\epsilon$ varies more widely between residues and structures.
 
-The main limitation of this analysis is that the final result is based on one PNA-containing structure. Therefore, the distributions should not be interpreted as a general statistical survey of all PNA structures. They describe only the selected input structure and the residues for which all required atoms were available.
+The main limitation of this analysis is the limited number of structures. Although four PNA-containing structures were used, this is still a small dataset and should not be interpreted as a complete statistical survey of all PNA conformations. In addition, only residues with the required atom names and coordinates can contribute to each angle.
 
 \section{Conclusions}
 
-A reproducible workflow was prepared for calculating and analysing assigned PNA $\alpha$ and $\epsilon$ dihedral angles. The workflow produced a final TSV table, numerical summary, distribution plots, and a scatter plot. In the analysed structure, $\alpha$ forms positive and negative groups, while $\epsilon$ shows a wider range of values. The computation can be reproduced using the Make workflow in \texttt{computation/workflow.mk}.
+A reproducible Make-based workflow was prepared for calculating and analysing assigned PNA $\alpha$ and $\epsilon$ dihedral angles. The final analysis used four PNA-containing PDB files and produced 68 rows of angle data, including 66 complete $\alpha$/$\epsilon$ pairs. The results show that $\alpha$ occupies several preferred regions, while $\epsilon$ has a wider range of values. The computation can be reproduced using \texttt{computation/workflow.mk}.
 
 \section*{References}
 
