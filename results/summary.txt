@@ -1,0 +1,10 @@
+rows_total: 24
+alpha_count: 24
+epsilon_count: 24
+both_angles_count: 24
+alpha_min: -55.778
+alpha_max: 61.214
+alpha_mean: 3.565
+epsilon_min: -149.589
+epsilon_max: 158.909
+epsilon_mean: 15.752
