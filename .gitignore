@@ -1,0 +1,46 @@
+# Ada / GNAT generated files
+*.ali
+*.o
+*.obj
+.obj/*
+!.obj/.gitkeep
+
+# Built executables
+bin/*
+!bin/.gitkeep
+
+# Generated dependency files
+programs/.*.d
+.test-sh-depend
+.test-inp-opt-depend
+
+# Workflow intermediate files
+results/raw/
+*.warnings.log
+
+# Test diff outputs
+tests/outputs/*.diff
+
+# LaTeX generated files
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+
+# Logs and temporary files
+*.tmp
+*.out~
+*~
+
+# Archives
+*.tgz
+*.tar.gz
+*.zip
+
+# Editor/system files
+.vscode/
+.idea/
+.DS_Store
